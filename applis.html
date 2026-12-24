@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications EADT : Manuel du Pasteur et Premiers Pas</title>
+<meta name="description" content="Téléchargez le Manuel du Pasteur et Premiers Pas dans la vie chrétienne pour Android.">
+<style>
+  :root { --vin:#76051B; --creme:#FBF6EC; --texte:#2b2220; --gris:#6b625d; --ok:#1f7a3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--creme); color:var(--texte); line-height:1.55; }
+  header { background:var(--vin); color:#fff; padding:28px 18px 24px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.5rem; }
+  header p { margin:0; opacity:.9; font-size:1rem; }
+  main { max-width:640px; margin:0 auto; padding:18px; }
+  .carte { background:#fff; border:1px solid #eadfca; border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 4px 12px rgba(0,0,0,.06); }
+  .carte h2 { margin:0 0 4px; color:var(--vin); font-size:1.3rem; }
+  .sous { color:var(--gris); margin:0 0 10px; font-size:.95rem; }
+  .carte ul { padding-left:20px; margin:8px 0 14px; }
+  .prix { font-weight:700; font-size:1.05rem; margin:10px 0; }
+  .btn { display:block; text-align:center; padding:15px; border-radius:12px; background:var(--vin); color:#fff; text-decoration:none; font-weight:700; font-size:1.05rem; }
+  .btn.inactif { background:#cfc6bb; color:#fff; pointer-events:none; }
+  .bientot { text-align:center; color:var(--gris); font-style:italic; margin:6px 0 0; }
+  section.bloc { background:#fff; border:1px solid #eadfca; border-radius:16px; padding:20px; margin-bottom:18px; }
+  section.bloc h2 { margin:0 0 10px; color:var(--vin); font-size:1.2rem; }
+  ol { padding-left:22px; margin:0; }
+  ol li { margin-bottom:8px; }
+  details { border-top:1px solid #eee3d0; padding:10px 0; }
+  details:first-of-type { border-top:none; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { margin:8px 0 2px; }
+  .note { background:#fff7e0; border:1px solid #f0dca0; border-radius:12px; padding:12px 14px; margin-top:12px; font-size:.95rem; }
+  .wa { display:block; text-align:center; margin-top:10px; padding:13px; border-radius:12px; background:var(--ok); color:#fff; text-decoration:none; font-weight:700; }
+  footer { text-align:center; color:var(--gris); font-size:.85rem; padding:6px 18px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Applications EADT</h1>
+  <p>Pour Android, hors Play Store</p>
+</header>
+<main>
+  <div id="liste-applis"></div>
+
+  <section class="bloc">
+    <h2>Comment installer ?</h2>
+    <ol>
+      <li>Touche « Télécharger » : le fichier de l'application (.apk) arrive dans tes téléchargements.</li>
+      <li>Ouvre le fichier. Si Android te le demande, autorise l'installation depuis ce navigateur.</li>
+      <li>Si un message parle de « logiciel potentiellement dangereux » ou propose d'analyser l'application, choisis <strong>Installer quand même</strong>. Ce message apparaît pour toute application installée hors Play Store.</li>
+      <li>Ouvre l'application. Elle te demande de l'activer : paiement unique ou code d'accès.</li>
+    </ol>
+    <div class="note">L'activation demande Internet une seule fois. Ensuite, l'application fonctionne sans connexion.</div>
+  </section>
+
+  <section class="bloc">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Comment activer l'application ?</summary>
+      <p>Deux possibilités. <strong>Paiement :</strong> touche « Payer » dans l'application, valide le paiement Mixx by Yas, puis saisis le numéro utilisé pour payer et touche « Vérifier ». <strong>Code d'accès :</strong> si on t'a remis un code à 8 chiffres, saisis-le à la place du numéro.</p>
+    </details>
+    <details>
+      <summary>Puis-je utiliser l'application sur plusieurs téléphones ?</summary>
+      <p>Non. L'activation est liée à un seul téléphone, que ce soit par paiement ou par code d'accès.</p>
+    </details>
+    <details>
+      <summary>J'ai désinstallé ou réinitialisé mon téléphone. Que faire ?</summary>
+      <p>Une simple réinstallation sur le même téléphone garde l'activation. Après une réinitialisation d'usine ou sur un autre téléphone, une nouvelle activation est nécessaire. Contacte l'assistance si tu as un doute.</p>
+    </details>
+    <details>
+      <summary>Mon paiement n'est pas reconnu</summary>
+      <p>Attends une ou deux minutes, vérifie que tu saisis bien le numéro utilisé pour payer (8 chiffres), puis réessaie. Si le problème continue, écris-nous sur WhatsApp en indiquant ton numéro de paiement.</p>
+    </details>
+    <details>
+      <summary>Faut-il Internet pour lire ?</summary>
+      <p>Seulement pour l'activation, la première fois. Ensuite, tout se lit sans connexion.</p>
+    </details>
+    <a class="wa" href="https://wa.me/22890029963" rel="noopener">Contacter l'assistance sur WhatsApp</a>
+  </section>
+</main>
+<footer>EADT · Applications pour la formation et le service</footer>
+
+<script>
+  // Adresse du serveur de paiement (pour afficher le prix à jour).
+  var SERVEUR = "https://script.google.com/macros/s/AKfycbxsuVqyuiuX96GjC5sNamWSclAu4dJsZBr6Dkr1hCCqUp_r7k5DPbSVgxmHwxuCtWpkjg/exec";
+  // Dossier des fichiers .apk (GitHub Releases).
+  var DEPOT = "https://github.com/Modek2026/eadt-apps/releases/download/";
+
+  // Mettre disponible: true seulement quand l'application est signée, testée
+  // et que son prix définitif est réglé sur le serveur.
+  var APPS = [
+    {
+      id: "manuel",
+      nom: "Manuel du Pasteur",
+      sous: "Guide pratique pour le ministère",
+      points: [
+        "12 chapitres : mariage, obsèques, cultes, bénédictions et plus",
+        "Recherche dans tout le manuel",
+        "Surlignage, taille du texte réglable",
+        "Lecture sans connexion après activation"
+      ],
+      fichier: "manuel-v1/manuel-du-pasteur.apk",
+      prixSecours: 3000,
+      disponible: false
+    },
+    {
+      id: "premiers_pas",
+      nom: "Premiers Pas",
+      sous: "Premiers pas dans la vie chrétienne",
+      points: [
+        "7 leçons pour accompagner les nouveaux convertis",
+        "Quiz de 21 questions pour vérifier ce qu'on a retenu",
+        "Lecture sans connexion après activation"
+      ],
+      fichier: "premiers-pas-v1/premiers-pas.apk",
+      prixSecours: 1000,
+      disponible: false
+    }
+  ];
+
+  function formater(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+  }
+
+  function creer(balise, classe, texte) {
+    var e = document.createElement(balise);
+    if (classe) e.className = classe;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+
+  function construire(app) {
+    var carte = creer("div", "carte");
+    carte.appendChild(creer("h2", "", app.nom));
+    carte.appendChild(creer("p", "sous", app.sous));
+    var ul = creer("ul");
+    app.points.forEach(function (p) { ul.appendChild(creer("li", "", p)); });
+    carte.appendChild(ul);
+    var prix = creer("p", "prix", "");
+    carte.appendChild(prix);
+    if (app.disponible) {
+      var a = creer("a", "btn", "Télécharger (Android)");
+      a.href = DEPOT + app.fichier;
+      a.setAttribute("rel", "noopener");
+      carte.appendChild(a);
+      prix.textContent = "Activation unique : " + formater(app.prixSecours) + " FCFA";
+      chargerPrix(app, prix);
+    } else {
+      var b = creer("span", "btn inactif", "Télécharger");
+      carte.appendChild(b);
+      carte.appendChild(creer("p", "bientot", "Bientôt disponible"));
+      prix.style.display = "none";
+    }
+    return carte;
+  }
+
+  // Lit le prix à jour sur le serveur ; en cas d'échec ou de mode test,
+  // le prix de secours reste affiché.
+  function chargerPrix(app, element) {
+    var controle = new AbortController();
+    var delai = setTimeout(function () { controle.abort(); }, 8000);
+    fetch(SERVEUR + "?action=config&app=" + encodeURIComponent(app.id), { signal: controle.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        clearTimeout(delai);
+        if (d && d.ok === true && d.test === false && Number(d.prix) > 0) {
+          element.textContent = "Activation unique : " + formater(Number(d.prix)) + " FCFA";
+        }
+      })
+      .catch(function () { clearTimeout(delai); });
+  }
+
+  var conteneur = document.getElementById("liste-applis");
+  APPS.forEach(function (app) { conteneur.appendChild(construire(app)); });
+</script>
+</body>
+</html>
